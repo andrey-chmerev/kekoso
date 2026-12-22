@@ -42,7 +42,7 @@ struct TranscribeViewLogicTests {
 
     @Test("неподдерживаемый файл отклоняется до постановки в очередь (AC5)")
     func unsupportedFileIsRejectedBeforeQueueing() {
-        let url = URL(fileURLWithPath: "/tmp/movie.mkv")
+        let url = URL(fileURLWithPath: "/tmp/movie.zip")
 
         let outcome = TranscribeViewLogic.evaluate([url], supportedExtensions: supported)
 
@@ -52,12 +52,12 @@ struct TranscribeViewLogicTests {
 
     @Test("текст отказа называет отклонённый файл и поддерживаемые форматы")
     func rejectionMessageNamesFileAndSupportedFormats() throws {
-        let url = URL(fileURLWithPath: "/tmp/movie.mkv")
+        let url = URL(fileURLWithPath: "/tmp/movie.zip")
 
         let outcome = TranscribeViewLogic.evaluate([url], supportedExtensions: supported)
 
         let message = try #require(outcome.rejectionMessage)
-        #expect(message.contains("movie.mkv"))
+        #expect(message.contains("movie.zip"))
         for format in supported {
             #expect(message.contains(format), "текст отказа должен называть формат \(format)")
         }
@@ -65,7 +65,7 @@ struct TranscribeViewLogicTests {
 
     @Test("текст отказа не говорит просто «формат не поддерживается» без списка форматов")
     func rejectionMessageIsNotBareGenericText() {
-        let url = URL(fileURLWithPath: "/tmp/movie.mkv")
+        let url = URL(fileURLWithPath: "/tmp/movie.zip")
 
         let message = TranscribeViewLogic.rejectionMessage(for: [url], supportedExtensions: supported)
 
@@ -77,23 +77,23 @@ struct TranscribeViewLogicTests {
     @Test("в смешанной пачке поддерживаемые принимаются, а неподдерживаемые отклоняются с сообщением")
     func mixedBatchAcceptsSupportedAndRejectsTheRest() {
         let good = URL(fileURLWithPath: "/tmp/a.mp3")
-        let bad = URL(fileURLWithPath: "/tmp/b.mkv")
+        let bad = URL(fileURLWithPath: "/tmp/b.zip")
 
         let outcome = TranscribeViewLogic.evaluate([good, bad], supportedExtensions: supported)
 
         #expect(outcome.accepted == [good])
-        #expect(outcome.rejectionMessage?.contains("b.mkv") == true)
+        #expect(outcome.rejectionMessage?.contains("b.zip") == true)
     }
 
     @Test("несколько неподдерживаемых файлов называются оба в тексте отказа")
     func multipleRejectedFilesAreAllNamed() {
-        let first = URL(fileURLWithPath: "/tmp/a.mkv")
-        let second = URL(fileURLWithPath: "/tmp/b.avi")
+        let first = URL(fileURLWithPath: "/tmp/a.zip")
+        let second = URL(fileURLWithPath: "/tmp/b.txt")
 
         let message = TranscribeViewLogic.rejectionMessage(for: [first, second], supportedExtensions: supported)
 
-        #expect(message.contains("a.mkv"))
-        #expect(message.contains("b.avi"))
+        #expect(message.contains("a.zip"))
+        #expect(message.contains("b.txt"))
     }
 
     @Test("проверка формата регистронезависима")

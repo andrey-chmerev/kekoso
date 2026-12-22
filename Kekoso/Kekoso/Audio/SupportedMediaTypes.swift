@@ -18,11 +18,11 @@ import UniformTypeIdentifiers
 /// и `opus`, а `preferredFilenameExtension` вернул бы только `ogg`, отвергая `.opus`
 /// и `.oga`, хотя macOS их открывает (Pitfall 23).
 ///
-/// Этот список — только для UI (панель, фильтр drop-зоны). Годится ли конкретный файл к
-/// распознаванию, решает попытка открытия (`MediaProbe`), а не членство в этом списке:
-/// UTType лжёт про декодируемость — `.wma` и `.webm` проходят проверку типа, но не
-/// декодируются (Pitfall 3).
+/// Для контейнеров FFmpeg очередь сначала извлекает звук. MediaProbe проверяет
+/// готовый WAV так же, как любой файл, который macOS открывает напрямую.
 nonisolated enum SupportedMediaTypes {
+    static let ffmpegExtensions = ["webm", "mkv", "avi", "flac", "wma", "ogv"]
+
     /// UTI без готовой статической константы в `UniformTypeIdentifiers` — достаются по
     /// идентификатору. Инициализатор возвращает `nil`, только если система не знает такой
     /// UTI; для стандартных типов macOS этого не бывает, но `compactMap` — способ не
@@ -35,7 +35,7 @@ nonisolated enum SupportedMediaTypes {
 
     /// Все поддерживаемые UTI: аудио, видео с аудиодорожкой и то, для чего Apple не завела
     /// статической константы.
-    static let types: [UTType] = [
+    private static let nativeTypes: [UTType] = [
         .mp3,
         .mpeg4Audio,
         .quickTimeMovie,
@@ -44,15 +44,19 @@ nonisolated enum SupportedMediaTypes {
         .aiff
     ] + identifierOnlyTypes + [UTType(filenameExtension: "aac")].compactMap { $0 }
 
+    static let types = nativeTypes + ffmpegExtensions.compactMap { UTType(filenameExtension: $0) }
+
     /// Расширения файлов всех поддерживаемых типов — без повторов, в порядке `types`.
     static var extensions: [String] {
         var seen = Set<String>()
         var result: [String] = []
-        for type in types {
+        for type in nativeTypes {
             for ext in type.tags[.filenameExtension] ?? [] where seen.insert(ext).inserted {
                 result.append(ext)
             }
         }
-        return result
+        // У стороннего UTI могут быть дополнительные расширения, для которых
+        // в нашей сборке FFmpeg нет демультиплексора. Принимаем только заявленные.
+        return result + ffmpegExtensions.filter { seen.insert($0).inserted }
     }
 }

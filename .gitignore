@@ -13,6 +13,7 @@
 
 # Общий проект, схема сборки и закреплённые версии зависимостей
 !/Kekoso/Signing.xcconfig
+!/Kekoso/FFmpeg/build.sh
 !/Kekoso/Kekoso.xcodeproj/project.pbxproj
 !/Kekoso/Kekoso.xcodeproj/project.xcworkspace/contents.xcworkspacedata
 !/Kekoso/Kekoso.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved

@@ -35,7 +35,7 @@ struct TranscribeServiceLogicTests {
     @Test("неподдерживаемый файл отсеивается, а поддерживаемые рядом с ним — нет")
     func unsupportedFileIsFilteredOutOfMixedBatch() {
         let supported = URL(fileURLWithPath: "/Users/sample/Downloads/interview.mp3")
-        let unsupported = URL(fileURLWithPath: "/Users/sample/Downloads/notes.mkv")
+        let unsupported = URL(fileURLWithPath: "/Users/sample/Downloads/notes.zip")
 
         let result = TranscribeServiceLogic.supportedFileURLs(from: [supported, unsupported], extensions: extensions)
 
@@ -45,8 +45,8 @@ struct TranscribeServiceLogicTests {
     @Test("пачка из одних неподдерживаемых файлов даёт пустой результат")
     func batchOfOnlyUnsupportedFilesIsEmpty() {
         let urls = [
-            URL(fileURLWithPath: "/Users/sample/Downloads/notes.mkv"),
-            URL(fileURLWithPath: "/Users/sample/Downloads/clip.webm")
+            URL(fileURLWithPath: "/Users/sample/Downloads/notes.zip"),
+            URL(fileURLWithPath: "/Users/sample/Downloads/clip.pdf")
         ]
 
         let result = TranscribeServiceLogic.supportedFileURLs(from: urls, extensions: extensions)

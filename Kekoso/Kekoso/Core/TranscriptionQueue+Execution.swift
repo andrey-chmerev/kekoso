@@ -273,6 +273,11 @@ extension TranscriptionQueue {
     private func prepareAudio(for job: TranscriptionJob) async throws -> (url: URL, duration: TimeInterval) {
         switch job.source {
         case .file(let url):
+            if SupportedMediaTypes.ffmpegExtensions.contains(url.pathExtension.lowercased()) {
+                let directory = try mediaStorage.directory(for: job.id)
+                let audio = try await FFmpegAudio.extract(from: url, in: directory)
+                return (audio, try await validate(audio))
+            }
             let duration = try await validate(url)
             return (url, duration)
         case .recording(_, _, let url):

@@ -141,7 +141,9 @@ nonisolated enum TranscribeViewLogic {
     /// Расширения, которые в строке показываются как видео. Список короткий намеренно: это
     /// подпись для глаза, а не проверка формата — годность файла решает `MediaProbe`, а
     /// поддерживаемость — `SupportedMediaTypes`.
-    static let videoExtensions: Set<String> = ["mp4", "mov", "qt", "m4v", "mpg", "mpeg"]
+    static let videoExtensions: Set<String> = [
+        "mp4", "mov", "qt", "m4v", "mpg", "mpeg", "webm", "mkv", "avi", "ogv"
+    ]
 
     /// Символ состояния рядом с его текстом — чтобы исход строки читался и без чтения слова.
     /// `nil` на активных фазах: там состояние уже показывает движущаяся полоса, второй знак

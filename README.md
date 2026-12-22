@@ -14,7 +14,7 @@
   <img src="screenshots/recordings.webp" width="740" alt="Kekoso separates a call into turns for Maya, Leon and you. Two voices are saved on this Mac.">
 </p>
 
-**Kekoso 2.0** is free and open source. [Download the disk image](https://kekoso.app/download?from=github), open it and drag Kekoso into Applications. Existing users can choose **Configuration → Check for Updates**.
+**Kekoso 2.0.1** is free and open source. [Download the disk image](https://kekoso.app/download?from=github), open it and drag Kekoso into Applications. Existing users can choose **Configuration → Check for Updates**.
 
 ## Your first dictation
 
@@ -46,6 +46,7 @@ In **Dictation modes**, give each profile a prompt, model and optional shortcut.
 - **Record a conversation.** Ask everyone for permission first. Kekoso captures your microphone and system audio separately. Headphones help keep the other side out of your microphone.
 - **Remember a voice.** Review the speaker labels, give a speaker a name and choose whether to save their voice on this Mac. Check suggested matches on later calls. You can forget a voice in **Recordings**.
 - **Transcribe a batch.** Drop audio or video into **Transcribe**, paste a YouTube link or watch a folder for new files. Review the transcript and export plain text, SRT or WebVTT subtitles.
+- **Import WebM, MKV, AVI, FLAC, WMA and OGV.** The bundled FFmpeg helper reads the first audio track locally. Kekoso uses a temporary mono WAV for transcription and speaker separation, keeping your original file intact. Some codecs inside these containers may be unsupported.
 
 ## Connect an assistant
 
@@ -72,9 +73,10 @@ Cloud profiles can send your prompt and transcript to the provider you choose. C
 
 ## Build from source
 
-On an Apple silicon Mac, install Xcode and open the project from the repository root. Kekoso 2.0 was tested with Xcode 27.2.
+On an Apple silicon Mac, install Xcode and run the following from the repository root. The first command downloads the pinned FFmpeg source, verifies its SHA-256 checksum and builds a standalone audio decoder without network protocols. Run it once per checkout and again when the build script changes.
 
 ```sh
+sh Kekoso/FFmpeg/build.sh
 open Kekoso/Kekoso.xcodeproj
 ```
 
@@ -111,6 +113,8 @@ xcodebuild -project Kekoso/Kekoso.xcodeproj -scheme Kekoso \
 For a bug report, include the macOS version, Mac chip, speech model and steps to reproduce it with a made-up example. Keep private recordings, transcripts and credentials out of issues and pull requests.
 
 Kekoso’s source code is available under the [MIT License](LICENSE). Third-party libraries, model weights and trademarks remain subject to their own terms.
+
+The standalone [FFmpeg 8.1.2 helper](https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz) is built from unmodified source under LGPL 2.1 or later. See [the build script](Kekoso/FFmpeg/build.sh) for configuration and `Contents/Resources/FFmpeg-LICENSE.txt` in the built app for the license.
 
 ---
 

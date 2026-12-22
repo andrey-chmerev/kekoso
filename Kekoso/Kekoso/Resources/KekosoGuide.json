@@ -39,7 +39,7 @@
     },
     {
       "id":"files","title":"Audio, video, links and subtitles",
-      "intro":"Transcribe accepts supported local audio and video files. It can also process a YouTube link in builds that include link support.",
+      "intro":"Transcribe accepts local audio and video files. For WebM, MKV, AVI, FLAC, WMA and OGV, Kekoso uses the first audio track and processes it on this Mac with bundled FFmpeg. It can also process a YouTube link in builds that include link support.",
       "steps":["Drop a file into Transcribe, select it in Finder or choose a watched folder for repeat work. A link needs internet access to fetch the audio.","Open a completed job to review the transcript. Export plain text for notes, SRT for editors or VTT for web captions. Spot-check timing and speaker changes.","If a file fails, check that it opens and contains playable audio. Retry with a supported local copy. Keep the original until the result is verified."],
       "agent":"transcribe_file needs an absolute path and may need file approval. Use transcribe_url only when listed. transcripts_list requires history access. Text returned to a connected assistant may leave the Mac.",
       "manual":"Choose the watched folder and export destination in Transcribe. Never share a private path or send a file without consent."

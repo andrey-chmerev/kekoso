@@ -36753,6 +36753,64 @@
         }
       }
     },
+    "The audio track is damaged or uses an unsupported codec." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Tonspur ist beschädigt oder verwendet einen nicht unterstützten Codec."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La pista de audio está dañada o usa un códec no compatible."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La piste audio est endommagée ou utilise un codec non pris en charge."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La traccia audio è danneggiata o utilizza un codec non supportato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音声トラックが破損しているか、対応していないコーデックが使われています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오디오 트랙이 손상되었거나 지원되지 않는 코덱을 사용합니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A faixa de áudio está danificada ou usa um codec incompatível."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звуковая дорожка повреждена или использует неподдерживаемый кодек."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音轨已损坏或使用了不支持的编解码器。"
+          }
+        }
+      }
+    },
     "The file appears to be damaged." : {
       "localizations" : {
         "de" : {

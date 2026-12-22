@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B10000000000000000000001 /* ffmpeg in Copy Helper */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* ffmpeg */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		B10000000000000000000003 /* FFmpeg-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* FFmpeg-LICENSE.txt */; };
 		8C97CF0E3040D9DB00535C5B /* KekosoMCPKit in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000003100 /* KekosoMCPKit */; };
 		8C97CF0F3040D9DB00535C5B /* KekosoMCPKit in Frameworks */ = {isa = PBXBuildFile; productRef = AA000000000000000004900 /* KekosoMCPKit */; };
 		AA0000000000000000000D00 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000C00 /* FluidAudio */; };
@@ -41,6 +43,7 @@
 			dstSubfolderSpec = 6;
 			files = (
 				AA000000000000000005100 /* kekoso-mcp in Copy Helper */,
+				B10000000000000000000001 /* ffmpeg in Copy Helper */,
 			);
 			name = "Copy Helper";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -48,6 +51,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		B10000000000000000000002 /* ffmpeg */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; path = FFmpeg/ffmpeg; sourceTree = "<group>"; };
+		B10000000000000000000004 /* FFmpeg-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "FFmpeg/FFmpeg-LICENSE.txt"; sourceTree = "<group>"; };
 		AA000000000000000000F001 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		8C97F39D30323F01007BFA85 /* Kekoso.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Kekoso.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000100 /* KekosoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KekosoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -120,6 +125,8 @@
 			isa = PBXGroup;
 			children = (
 				AA000000000000000000F001 /* Signing.xcconfig */,
+				B10000000000000000000002 /* ffmpeg */,
+				B10000000000000000000004 /* FFmpeg-LICENSE.txt */,
 				8C97F39F30323F01007BFA85 /* Kekoso */,
 				AA0000000000000000000200 /* KekosoTests */,
 				AA000000000000000004100 /* KekosoMCP */,
@@ -272,6 +279,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B10000000000000000000003 /* FFmpeg-LICENSE.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -352,7 +360,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 13;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -373,7 +381,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.4;
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.0.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -419,7 +427,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 13;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -434,7 +442,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.4;
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.0.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -577,7 +585,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 13;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -598,7 +606,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.4;
-				MARKETING_VERSION = 2.0.0;
+				MARKETING_VERSION = 2.0.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

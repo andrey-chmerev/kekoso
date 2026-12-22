@@ -20,6 +20,29 @@
 	<false/>
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
+	<!-- На системе без проигрывателя Matroska у .mkv может не быть зарегистрированного UTI. -->
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>org.matroska.mkv</string>
+			<key>UTTypeDescription</key>
+			<string>Matroska Video</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.movie</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>mkv</string>
+				</array>
+				<key>public.mime-type</key>
+				<string>video/x-matroska</string>
+			</dict>
+		</dict>
+	</array>
 	<!-- «Открыть с помощью» в Finder (R1, AC4). Типы перечислены конкретно, в точности как
 	     в Kekoso/Kekoso/Audio/SupportedMediaTypes.swift — не зонтичный public.audio/public.movie:
 	     LaunchServices предпочитает наиболее узкое совпадение UTI, и зонтичный тип может не
@@ -45,6 +68,12 @@
 				<string>public.aiff-audio</string>
 				<string>com.apple.m4a-audio</string>
 				<string>org.xiph.ogg-audio</string>
+				<string>org.webmproject.webm</string>
+				<string>org.matroska.mkv</string>
+				<string>public.avi</string>
+				<string>org.xiph.flac</string>
+				<string>com.microsoft.windows-media-wma</string>
+				<string>org.xiph.ogv</string>
 			</array>
 		</dict>
 	</array>
@@ -76,6 +105,12 @@
 				<string>public.aiff-audio</string>
 				<string>com.apple.m4a-audio</string>
 				<string>org.xiph.ogg-audio</string>
+				<string>org.webmproject.webm</string>
+				<string>org.matroska.mkv</string>
+				<string>public.avi</string>
+				<string>org.xiph.flac</string>
+				<string>com.microsoft.windows-media-wma</string>
+				<string>org.xiph.ogv</string>
 			</array>
 		</dict>
 	</array>
