@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Разрешение на запись системного звука (Core Audio process taps). Держать его
+	     приходится здесь, а не в build settings: `INFOPLIST_KEY_NSAudioCaptureUsageDescription`
+	     виден в `xcodebuild -showBuildSettings`, но в готовый Info.plist не попадает —
+	     генератор переносит только ключи из своего известного списка (проверено на сборке
+	     2026-08-28). Без этого ключа TCC отказывает в записи системного звука МОЛЧА, даже не
+	     показав запрос разрешения (research.md call-recording, Pitfall 2). -->
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Kekoso needs to hear system audio so it can record a call and turn it into a transcript. Audio is processed on this Mac and never leaves it.</string>
+	<!-- Sparkle проверяет подпись обновлений этим открытым ключом. -->
+	<key>SUFeedURL</key>
+	<string>https://updates.kekoso.app/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>L2wL3bes9/v+cEGX8Iu2OnEO/EzZ5oKHOyNQOrjuWSk=</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<!-- «Открыть с помощью» в Finder (R1, AC4). Типы перечислены конкретно, в точности как
+	     в Kekoso/Kekoso/Audio/SupportedMediaTypes.swift — не зонтичный public.audio/public.movie:
+	     LaunchServices предпочитает наиболее узкое совпадение UTI, и зонтичный тип может не
+	     показать файл в контекстном меню (Pitfall 16). LSHandlerRank — Alternate, а не Owner:
+	     Kekoso не аудиоплеер и не заявляет владение чужими аудиофайлами (Pitfall 15). CFBundleTypeRole
+	     — Viewer: приложение читает файл для распознавания и не редактирует и не пересохраняет его. -->
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Audio or Video File</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.mp3</string>
+				<string>public.mpeg-4-audio</string>
+				<string>com.apple.quicktime-movie</string>
+				<string>public.mpeg-4</string>
+				<string>com.microsoft.waveform-audio</string>
+				<string>public.aiff-audio</string>
+				<string>com.apple.m4a-audio</string>
+				<string>org.xiph.ogg-audio</string>
+			</array>
+		</dict>
+	</array>
+	<!-- Пункт Services «Transcribe with Kekoso» (R1, AC3). NSSendFileTypes — те же UTI, что и
+	     у CFBundleDocumentTypes выше и в Kekoso/Kekoso/Audio/SupportedMediaTypes.swift: второй
+	     список форматов не заводится. NSMessage — базовое имя объективси-селектора без двоеточий;
+	     реальный селектор `performService:userData:error:` реализован в TranscribeService.swift
+	     (Pitfall 14: без `_` перед первым параметром метода Swift система его не находит).
+	     NSPortName — TARGET_NAME сборки (см. PRODUCT_NAME в project.pbxproj). -->
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>Transcribe with Kekoso</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>performService</string>
+			<key>NSPortName</key>
+			<string>Kekoso</string>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.mp3</string>
+				<string>public.mpeg-4-audio</string>
+				<string>com.apple.quicktime-movie</string>
+				<string>public.mpeg-4</string>
+				<string>com.microsoft.waveform-audio</string>
+				<string>public.aiff-audio</string>
+				<string>com.apple.m4a-audio</string>
+				<string>org.xiph.ogg-audio</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,52 @@
+# По умолчанию всё остаётся локально. Новые типы ресурсов добавляем явно.
+*
+!/Kekoso/
+!/Kekoso/**/
+
+# Исходники приложения, помощника MCP, пакетов и тестов
+!/Kekoso/Kekoso/**/*.swift
+!/Kekoso/KekosoMCP/**/*.swift
+!/Kekoso/KekosoTests/**/*.swift
+!/Kekoso/Packages/*/Package.swift
+!/Kekoso/Packages/*/Sources/**/*.swift
+!/Kekoso/Packages/*/Tests/**/*.swift
+
+# Общий проект, схема сборки и закреплённые версии зависимостей
+!/Kekoso/Signing.xcconfig
+!/Kekoso/Kekoso.xcodeproj/project.pbxproj
+!/Kekoso/Kekoso.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+!/Kekoso/Kekoso.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+!/Kekoso/Kekoso.xcodeproj/xcshareddata/xcschemes/Kekoso.xcscheme
+
+# Настройки и ресурсы, входящие в приложение
+!/Kekoso/Kekoso/Info.plist
+!/Kekoso/Kekoso/Kekoso.entitlements
+!/Kekoso/Kekoso/Localizable.xcstrings
+!/Kekoso/Kekoso/Assets.xcassets/**/Contents.json
+!/Kekoso/Kekoso/Assets.xcassets/**/*.png
+!/Kekoso/Kekoso/Assets.xcassets/**/*.jpg
+!/Kekoso/Kekoso/Assets.xcassets/**/*.svg
+!/Kekoso/Kekoso/Resources/KekosoGuide.json
+!/Kekoso/Kekoso/Resources/Sounds/*.aiff
+
+# Исключаем и внутри дерева исходников
+.*
+xcuserdata/
+DerivedData/
+build/
+*.dSYM/
+*.mlmodelc/
+node_modules/
+skills/
+docs/
+*.md
+!/.gitignore
+
+# Публичное описание и лицензия. Разрешены только выбранные снимки с примерами.
+!/LICENSE
+!/README.md
+!/screenshots/
+!/screenshots/recordings.webp
+!/screenshots/modes.webp
+!/screenshots/transcribe.webp
+!/screenshots/mcp.webp
