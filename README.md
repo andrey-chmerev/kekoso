@@ -4,8 +4,8 @@
   <p><strong>Dictate into any app, record calls and turn media into text on your Mac.</strong></p>
   <p>Apple silicon &nbsp;·&nbsp; macOS 14.4 or later &nbsp;·&nbsp; MIT</p>
   <p>
-    <a href="https://kekoso.app/download?from=github"><strong>Download stable</strong></a>
-    &nbsp; · &nbsp; <a href="#build-from-source">Build 2.0</a>
+    <a href="https://kekoso.app/download?from=github"><strong>Download for Mac</strong></a>
+    &nbsp; · &nbsp; <a href="#build-from-source">Build from source</a>
     &nbsp; · &nbsp; <a href="#connect-an-assistant">MCP setup</a>
   </p>
 </div>
@@ -14,7 +14,7 @@
   <img src="screenshots/recordings.webp" width="740" alt="Kekoso separates a call into turns for Maya, Leon and you. Two voices are saved on this Mac.">
 </p>
 
-**Kekoso 2.0 preview** · [Build from source](#build-from-source) to try the features shown here. The [Kekoso website](https://kekoso.app/) offers the current stable release.
+**Kekoso 2.0** is free and open source. [Download the disk image](https://kekoso.app/download?from=github), open it and drag Kekoso into Applications. Existing users can choose **Configuration → Check for Updates**.
 
 ## Your first dictation
 
@@ -72,7 +72,7 @@ Cloud profiles can send your prompt and transcript to the provider you choose. C
 
 ## Build from source
 
-On an Apple silicon Mac, install Xcode and open the project from the repository root. This preview was tested with Xcode 27.2.
+On an Apple silicon Mac, install Xcode and open the project from the repository root. Kekoso 2.0 was tested with Xcode 27.2.
 
 ```sh
 open Kekoso/Kekoso.xcodeproj

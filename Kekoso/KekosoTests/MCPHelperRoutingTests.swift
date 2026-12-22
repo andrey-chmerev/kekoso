@@ -38,7 +38,7 @@ struct MCPHelperRoutingTests {
     }
 
     @Test("рукопожатие хелпер отвечает сам, приложение не поднимая",
-          arguments: ["initialize", "tools/list", "server/discover"])
+          arguments: ["initialize", "tools/list"])
     func handshakeAnsweredLocally(method: String) {
         let line = #"{"jsonrpc":"2.0","id":7,"method":"\#(method)"}"#
         guard case .reply(let response) = Self.route(line) else {
@@ -52,9 +52,10 @@ struct MCPHelperRoutingTests {
         }
     }
 
-    @Test("незнакомый метод — methodNotFound на месте, а не молчание")
-    func unknownMethodAnsweredLocally() {
-        guard case .reply(let response) = Self.route(#"{"jsonrpc":"2.0","id":3,"method":"resources/list"}"#),
+    @Test("Неподдерживаемые запросы получают methodNotFound без запуска приложения",
+          arguments: ["server/discover", "resources/list"])
+    func unknownMethodAnsweredLocally(method: String) {
+        guard case .reply(let response) = Self.route(#"{"jsonrpc":"2.0","id":3,"method":"\#(method)"}"#),
               case .error(let error) = response.outcome else {
             Issue.record("незнакомый метод обязан получить ошибку")
             return

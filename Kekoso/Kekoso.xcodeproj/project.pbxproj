@@ -781,7 +781,7 @@
 			repositoryURL = "https://github.com/sparkle-project/Sparkle";
 			requirement = {
 				kind = exactVersion;
-				version = 2.9.6;
+				version = 2.11.0;
 			};
 		};
 		AA0000000000000000001500 /* XCRemoteSwiftPackageReference "argmax-oss-swift" */ = {

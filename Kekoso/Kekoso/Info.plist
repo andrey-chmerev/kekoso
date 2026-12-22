@@ -15,6 +15,9 @@
 	<string>https://updates.kekoso.app/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>L2wL3bes9/v+cEGX8Iu2OnEO/EzZ5oKHOyNQOrjuWSk=</string>
+	<!-- Распространяем только архивы приложения, без пакетов установщика. -->
+	<key>SUAllowsPackageUpdates</key>
+	<false/>
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<!-- «Открыть с помощью» в Finder (R1, AC4). Типы перечислены конкретно, в точности как
